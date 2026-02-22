@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from '@/hooks/useAuth';
+import { LandingPage } from '@/pages/LandingPage';
 import { Login } from '@/pages/Login';
 import { WelcomeBook } from '@/pages/WelcomeBook';
 import { Admin } from '@/pages/Admin';
@@ -22,16 +23,24 @@ function PrivateRoute({ children }: { children: React.ReactNode }) {
 function AppRoutes() {
   return (
     <Routes>
+      {/* Landing Page Publique */}
+      <Route path="/" element={<LandingPage />} />
+      
+      {/* Espace Voyageurs (protégé) */}
       <Route path="/login" element={<Login />} />
       <Route 
-        path="/" 
+        path="/welcome" 
         element={
           <PrivateRoute>
             <WelcomeBook />
           </PrivateRoute>
         } 
       />
+      
+      {/* Admin */}
       <Route path="/admin" element={<Admin />} />
+      
+      {/* 404 */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

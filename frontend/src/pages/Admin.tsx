@@ -30,6 +30,8 @@ export function Admin() {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const handleAuth = async () => {
+    setError('');
+    setSuccess('');
     try {
       setIsLoading(true);
       await api.getSessions(adminKey);
@@ -103,6 +105,9 @@ export function Admin() {
 
   const deleteSession = async (id: string) => {
     if (!confirm('Voulez-vous vraiment supprimer cette session ?')) return;
+    
+    setError('');
+    setSuccess('');
     
     try {
       await api.deleteSession(id, adminKey);
