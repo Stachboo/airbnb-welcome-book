@@ -1,0 +1,43 @@
+# Render Blueprint Configuration
+# Ce fichier permet de déployer automatiquement sur Render
+
+services:
+  # Backend API
+  - type: web
+    name: airbnb-welcome-book-api
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        value: admin_riad_marrakech_2024
+      - key: WIFI_SSID
+        value: Riad_Marrakech
+      - key: WIFI_PASSWORD
+        value: Bienvenue2024!
+      - key: FRONTEND_URL
+        value: https://airbnb-welcome-book-frontend.onrender.com
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 0.5
+
+  # Frontend Static Site
+  - type: static
+    name: airbnb-welcome-book-frontend
+    runtime: static
+    plan: free
+    branch: main
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: ./frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://airbnb-welcome-book-api.onrender.com
