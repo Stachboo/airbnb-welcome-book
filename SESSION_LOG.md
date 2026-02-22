@@ -59,14 +59,27 @@ airbnb-welcome-book/
 
 > **Note :** Cette section doit être mise à jour à chaque session
 
-### Priorité haute
-- [ ] ...
+### ✅ Terminé
+- [x] Déploiement Render (Frontend + Backend)
+- [x] Base de données en mémoire avec seed auto
+- [x] Authentification JWT (Magic Link + PIN)
+- [x] Page Admin (création/liste/suppression sessions)
+- [x] Page WelcomeBook (WiFi + infos pratiques)
+- [x] Corrections erreurs TypeScript
+- [x] Corrections build production
 
-### Priorité moyenne
-- [ ] ...
+### 🔧 Corrections récentes
+- [x] Gestion d'erreur WiFi (WelcomeBook)
+- [x] Chemin base de données adaptable (Render Free)
+- [x] CORS configuré pour cross-domain
+- [x] Page 404 créée
+- [x] Validation dates côté client (Admin)
+- [x] Indicateur online/offline API (WelcomeBook + Admin)
 
-### Idées futures
-- [ ] ...
+### 📝 À venir (fonctionnalités)
+- [ ] Page 404 personnalisée
+- [ ] Validation formulaires (dates cohérentes côté client)
+- [ ] Affichage état connexion API (online/offline)
 
 ---
 
@@ -81,7 +94,10 @@ airbnb-welcome-book/
   - Test backend réussi ✓
   - Création du fichier `render.yaml` pour déploiement automatique
   - Création du fichier `.env.production` pour le frontend
-- **Prochaines étapes :** Déploiement sur Render (en cours)
+- **Prochaines étapes :** Corrections fonctionnelles en cours
+  - ✅ Correction gestion d'erreur WiFi
+  - ✅ Correction chemin base de données pour Render (Free)
+  - ✅ Build frontend OK
 
 ---
 

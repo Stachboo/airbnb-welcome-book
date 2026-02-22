@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ApiStatusIndicator } from '@/components/ApiStatusIndicator';
 import { Badge } from '@/components/ui/badge';
 
 import { 
@@ -50,10 +51,42 @@ export function Admin() {
     }
   };
 
+  const validateDates = (): boolean => {
+    if (!startDate || !endDate) {
+      setError('Veuillez sélectionner les deux dates');
+      return false;
+    }
+    
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      setError('Format de date invalide');
+      return false;
+    }
+
+    if (end < now) {
+      setError('La date de fin doit être dans le futur');
+      return false;
+    }
+
+    if (end <= start) {
+      setError('La date de fin doit être après la date de début');
+      return false;
+    }
+
+    return true;
+  };
+
   const generateSession = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setSuccess('');
+    
+    if (!validateDates()) return;
+    
     setIsLoading(true);
 
     try {
@@ -146,9 +179,12 @@ export function Admin() {
             <h1 className="text-2xl font-bold">Administration</h1>
             <p className="text-gray-600">Gestion des sessions invités</p>
           </div>
-          <Button variant="outline" onClick={() => setIsAuthenticated(false)}>
-            Déconnexion
-          </Button>
+          <div className="flex items-center gap-2">
+            <ApiStatusIndicator />
+            <Button variant="outline" onClick={() => setIsAuthenticated(false)}>
+              Déconnexion
+            </Button>
+          </div>
         </div>
 
         {error && (

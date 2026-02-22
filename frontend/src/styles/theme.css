@@ -1,0 +1,145 @@
+/* ============================================
+   MARRAKECH MODERN LUXURY - Design System
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Palette Marrakech Modern */
+  --color-ivory: #FAF9F6;
+  --color-cream: #F5F3EF;
+  --color-terracotta: #C4A484;
+  --color-terracotta-light: #D4B89A;
+  --color-gold: #C9B037;
+  --color-gold-soft: #D4AF37;
+  --color-charcoal: #2C2C2C;
+  --color-charcoal-light: #4A4A4A;
+  --color-gray-medium: #8A8A8A;
+  --color-gray-light: #E5E5E5;
+  
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Spacing */
+  --section-padding: 6rem;
+  --container-max: 1400px;
+  --container-padding: 2rem;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.2s ease-out;
+}
+
+/* Base styles */
+.landing-page {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal);
+  background: var(--color-ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.landing-page h1,
+.landing-page h2,
+.landing-page h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.landing-page .text-terracotta {
+  color: var(--color-terracotta);
+}
+
+.landing-page .text-gold {
+  color: var(--color-gold);
+}
+
+.landing-page .bg-ivory {
+  background-color: var(--color-ivory);
+}
+
+.landing-page .bg-cream {
+  background-color: var(--color-cream);
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+}
+
+/* Button Luxury */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-luxury-primary {
+  background: var(--color-terracotta);
+  color: white;
+}
+
+.btn-luxury-primary:hover {
+  background: var(--color-charcoal);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(196, 164, 132, 0.3);
+}
+
+.btn-luxury-outline {
+  background: transparent;
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal);
+}
+
+.btn-luxury-outline:hover {
+  background: var(--color-charcoal);
+  color: white;
+}
+
+/* Section spacing */
+.section-luxury {
+  padding: var(--section-padding) var(--container-padding);
+}
+
+.container-luxury {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}

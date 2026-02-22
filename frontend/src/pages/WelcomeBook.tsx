@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
 import { api } from '@/services/api';
 import { WifiConfig } from '@/types';
+import { ApiStatusIndicator } from '@/components/ApiStatusIndicator';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -18,7 +19,9 @@ export function WelcomeBook() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    api.getWifiConfig().then(setWifi);
+    api.getWifiConfig()
+      .then(setWifi)
+      .catch(err => console.error('Erreur WiFi:', err));
   }, []);
 
   const copyToClipboard = (text: string) => {
@@ -36,10 +39,15 @@ export function WelcomeBook() {
             <h1 className="text-2xl font-bold">Riad Marrakech</h1>
             <p className="text-amber-200 text-sm">Votre maison loin de chez vous</p>
           </div>
-          <Button variant="ghost" size="sm" onClick={logout} className="text-white hover:bg-amber-800">
-            <LogOut className="w-4 h-4 mr-2" />
-            Déconnexion
-          </Button>
+          <div className="flex items-center gap-2">
+            <div className="bg-white/10 rounded-lg">
+              <ApiStatusIndicator />
+            </div>
+            <Button variant="ghost" size="sm" onClick={logout} className="text-white hover:bg-amber-800">
+              <LogOut className="w-4 h-4 mr-2" />
+              Déconnexion
+            </Button>
+          </div>
         </div>
       </header>
 

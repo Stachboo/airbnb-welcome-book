@@ -1,48 +1,82 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { v4 as uuidv4 } from 'uuid';
 
-const DB_FILE = './database.json';
+const isProd = process.env.NODE_ENV === 'production';
+const DB_FILE = process.env.DATABASE_PATH || (isProd ? '/tmp/database.json' : './database.json');
 
-// Structure initiale de la base de données
+let memoryData = null;
+
 const initialData = {
   sessions: []
 };
 
-// Charger la base de données
 function loadDatabase() {
+  if (isProd && memoryData) {
+    return memoryData;
+  }
+  
   try {
     if (existsSync(DB_FILE)) {
       const data = readFileSync(DB_FILE, 'utf8');
       return JSON.parse(data);
     }
   } catch (error) {
-    console.error('Erreur lors du chargement de la base de données:', error);
+    console.log('Database file not accessible, using memory');
   }
+  
   return { ...initialData };
 }
 
-// Sauvegarder la base de données
 function saveDatabase(data) {
+  if (isProd) {
+    memoryData = JSON.parse(JSON.stringify(data));
+    return true;
+  }
+  
   try {
     writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf8');
     return true;
   } catch (error) {
-    console.error('Erreur lors de la sauvegarde de la base de données:', error);
-    return false;
+    memoryData = JSON.parse(JSON.stringify(data));
+    return true;
   }
 }
 
-// Classe Database pour gérer les sessions
+function seedData() {
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  
+  const nextWeek = new Date(now);
+  nextWeek.setDate(nextWeek.getDate() + 7);
+
+  return {
+    sessions: [
+      {
+        id: uuidv4(),
+        magic_token: 'demo-token-12345',
+        pin_code: '1234',
+        start_date: now.toISOString(),
+        end_date: nextWeek.toISOString(),
+        is_active: true,
+        created_at: now.toISOString()
+      }
+    ]
+  };
+}
+
 class Database {
   constructor() {
     this.data = loadDatabase();
-    // S'assurer que la structure existe
-    if (!this.data.sessions) {
-      this.data.sessions = [];
+    
+    if (!this.data.sessions || this.data.sessions.length === 0) {
+      this.data = seedData();
+      this.save();
+      console.log('Database seeded with demo data');
+      console.log('Demo PIN: 1234');
     }
   }
 
-  // Créer une nouvelle session
   createSession({ startDate, endDate }) {
     const session = {
       id: uuidv4(),
@@ -59,21 +93,18 @@ class Database {
     return session;
   }
 
-  // Trouver une session par magic token
   findByMagicToken(token) {
     return this.data.sessions.find(
       s => s.magic_token === token && s.is_active
     );
   }
 
-  // Trouver une session par PIN
   findByPin(pin) {
     return this.data.sessions.find(
       s => s.pin_code === pin && s.is_active
     );
   }
 
-  // Vérifier si une session est valide (dates)
   isSessionValid(session) {
     const now = new Date();
     const start = new Date(session.start_date);
@@ -81,7 +112,6 @@ class Database {
     return now >= start && now <= end;
   }
 
-  // Désactiver une session
   deactivateSession(id) {
     const session = this.data.sessions.find(s => s.id === id);
     if (session) {
@@ -92,18 +122,15 @@ class Database {
     return false;
   }
 
-  // Obtenir toutes les sessions actives
   getActiveSessions() {
     return this.data.sessions.filter(s => s.is_active);
   }
 
-  // Sauvegarder les modifications
   save() {
     return saveDatabase(this.data);
   }
 }
 
-// Singleton instance
 let dbInstance = null;
 
 export function getDatabase() {

@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from '@/hooks/useAuth';
 import { Login } from '@/pages/Login';
 import { WelcomeBook } from '@/pages/WelcomeBook';
 import { Admin } from '@/pages/Admin';
+import { NotFound } from '@/pages/NotFound';
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated, isLoading } = useAuth();
@@ -31,6 +32,7 @@ function AppRoutes() {
         } 
       />
       <Route path="/admin" element={<Admin />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }
